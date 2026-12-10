@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $w:\\mathbb N\\to\\mathbb Q$ be arbitrary and let $V$ be the zero-diagonal array with $V(m,m)=0$, $V(m,m+1)=w_m$ and $V(m,n)=V(m,n-1)+V(m+1,n-1)$ for $n\\ge m+2$. For every $s\\ge1$, put $h=\\lfloor(s+1)/2\\rfloor$. Then for every integer $N$, $N\\,V(m,s-m)\\in\\mathbb Z$ for all $0\\le m<s-m$ if and only if $N\\,w_m\\in\\mathbb Z$ for all $0\\le m<h$. Equivalently, the lcm of the antidiagonal denominators equals the lcm of $\\operatorname{den}(w_0),\\dots,\\operatorname{den}(w_{h-1})$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source (proof of cor:antidiagonallcm): zero-diagonal array with arbitrary rational\n-- first-superdiagonal seeds w_m = V(m,m+1), and V(m,n) = V(m,n-1) + V(m+1,n-1)\n-- for n ≥ m+2. Encoded as TV(m,d) = V(m,m+d).\ndef seededT (w : ℕ → ℚ) : ℕ → ℕ → ℚ\n  | _, 0 => 0\n  | m, 1 => w m\n  | m, d + 2 => seededT w m (d + 1) + seededT w (m + 1) d\n\n-- Abstract: \"An integer triangular transformation determines antidiagonal denominator\n-- lcms for arbitrary rational seeds\": for s ≥ 1 and h = ⌊(s+1)/2⌋, an integer clears\n-- all denominators on the strict upper antidiagonal m + n = s exactly when it clears\n-- w_0, ..., w_{h-1}.\ndef wishpool_target_prop : Prop :=\n  ∀ (w : ℕ → ℚ) (s : ℕ), 1 ≤ s → ∀ N : ℤ,\n    (∀ m ∈ (Finset.range (s + 1)).filter (fun m => m < s - m),\n        ∃ z : ℤ, (N : ℚ) * seededT w m ((s - m) - m) = (z : ℚ)) ↔\n    (∀ m ∈ Finset.range ((s + 1) / 2), ∃ z : ℤ, (N : ℚ) * w m = (z : ℚ))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-91675ef0896bc6075933fed00ab9b5059c5a2e9f",
+  "reading": {
+    "en": {
+      "contribution": "By Pascal's identity, $V(m,m+d)=\\sum_j\\binom{d-1-j}{j}w_{m+j}$. So the $h$ antidiagonal entries are an upper-triangular integer linear transformation of $w_0,\\dots,w_{h-1}$ with diagonal entries equal to one. Its inverse also has integer entries, so each side clears denominators exactly when the other does.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang (in the proof of the antidiagonal-lcm corollary, announced in the abstract).",
+      "motivation": "The array of A189733 and its unsigned cousin differ only in their seeds. A statement about arbitrary rational seeds explains the antidiagonal denominators of both at once.",
+      "statement": "Let $w:\\mathbb N\\to\\mathbb Q$ be arbitrary and let $V$ be the zero-diagonal array with $V(m,m)=0$, $V(m,m+1)=w_m$ and $V(m,n)=V(m,n-1)+V(m+1,n-1)$ for $n\\ge m+2$. For every $s\\ge1$, put $h=\\lfloor(s+1)/2\\rfloor$. Then for every integer $N$, $N\\,V(m,s-m)\\in\\mathbb Z$ for all $0\\le m<s-m$ if and only if $N\\,w_m\\in\\mathbb Z$ for all $0\\le m<h$. Equivalently, the lcm of the antidiagonal denominators equals the lcm of $\\operatorname{den}(w_0),\\dots,\\operatorname{den}(w_{h-1})$.",
+      "title": "Antidiagonal denominators for arbitrary rational seeds: an integer clears the antidiagonal iff it clears the seeds"
+    },
+    "zh": {
+      "contribution": "由 Pascal 恒等式,$V(m,m+d)=\\sum_j\\binom{d-1-j}{j}w_{m+j}$。因此这 $h$ 个反对角线项是 $w_0,\\dots,w_{h-1}$ 的一个对角线元素均为 1 的上三角整系数线性变换。其逆矩阵也是整系数,所以两边中任一方能消去分母当且仅当另一方也能。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明(出现在反对角线 lcm 推论的证明中,摘要中已宣布)。",
+      "motivation": "A189733 的数组与其无符号版本只在种子上不同。关于任意有理种子的陈述可以同时解释两者的反对角线分母。",
+      "statement": "设 $w:\\mathbb N\\to\\mathbb Q$ 任意,$V$ 为零对角线数组:$V(m,m)=0$,$V(m,m+1)=w_m$,且对 $n\\ge m+2$ 有 $V(m,n)=V(m,n-1)+V(m+1,n-1)$。对每个 $s\\ge1$,令 $h=\\lfloor(s+1)/2\\rfloor$。则对任意整数 $N$:对所有 $0\\le m<s-m$ 有 $N\\,V(m,s-m)\\in\\mathbb Z$,当且仅当对所有 $0\\le m<h$ 有 $N\\,w_m\\in\\mathbb Z$。等价地,反对角线分母的 lcm 等于 $\\operatorname{den}(w_0),\\dots,\\operatorname{den}(w_{h-1})$ 的 lcm。",
+      "title": "任意有理种子的反对角线分母:整数能消去反对角线当且仅当能消去种子"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181102-767D-Antidiagonal-denominators-for-arbitrary-rational-seeds-an-integ",
+  "review_scope": {
+    "boundary_cases": "$s=1$: antidiagonal is $\\{V(0,1)=w_0\\}$, $h=1$. $s=0$ excluded (empty on both sides anyway).",
+    "correspondence": {
+      "conclusion": "An integer clears all denominators on the strict upper antidiagonal $m+n=s$ exactly when it clears $w_0,\\dots,w_{h-1}$; equivalently the lcm of the antidiagonal denominators equals the lcm of $\\operatorname{den}(w_0),\\dots,\\operatorname{den}(w_{h-1})$.",
+      "correspondence": "`seededT w` is the zero-diagonal array with arbitrary rational first-superdiagonal seeds w_m and the same recurrence, as in the proof of cor:antidiagonallcm. For s≥1 and every integer N, the statement says N clears every strict-antidiagonal entry iff N clears w_0..w_{h-1}, where h=(s+1)/2 is ⌊(s+1)/2⌋. That is the source's 'an integer clears the denominators of the antidiagonal exactly when it clears all w_m'. The key_lemma role fits: this is the general result announced in the abstract, it underlies c11, and it is true by the unitriangular integer transformation.",
+      "definitions": "For a seed sequence $w:\\mathbb N\\to\\mathbb Q$, the zero-diagonal array $V$ with $V(m,m)=0$, $V(m,m+1)=w_m$, $V(m,n)=V(m,n-1)+V(m+1,n-1)$ for $n\\ge m+2$; encoded via $T_w(m,d)=V(m,m+d)$. 'An integer $N$ clears $x$' means $Nx\\in\\mathbb Z$.",
+      "hypotheses": "$s\\ge1$.",
+      "reviewer": "site-review-BRqlor_itmh-Q2RmwTUGMxheDqmRFQ3NTEuvtaVUaxE",
+      "scope": "Original curated target direct-216bd4ef93b53f2678ec7bb5 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $w:\\mathbb N\\to\\mathbb Q$ be arbitrary and let $V$ be the zero-diagonal array with $V(m,m)=0$, $V(m,m+1)=w_m$ and $V(m,n)=V(m,n-1)+V(m+1,n-1)$ for $n\\ge m+2$. For every $s\\ge1$, put $h=\\lfloor(s+1)/2\\rfloor$. Then for every integer $N$, $N\\,V(m,s-m)\\in\\mathbb Z$ for all $0\\le m<s-m$ if and only if $N\\,w_m\\in\\mathbb Z$ for all $0\\le m<h$. Equivalently, the lcm of the antidiagonal denominators equals the lcm of $\\operatorname{den}(w_0),\\dots,\\operatorname{den}(w_{h-1})$."
+    },
+    "dependencies": "Entry formula $V(m,m+d)=\\sum_{j}\\binom{d-1-j}{j}w_{m+j}$ (Pascal's identity); inverse of a unitriangular integer matrix is integral.",
+    "domains": "$w:\\mathbb N\\to\\mathbb Q$ arbitrary; $s\\in\\mathbb N$, $s\\ge1$; $N\\in\\mathbb Z$.",
+    "nonvacuity": "Any seed works; e.g. $w_m=(-1)^m/(m+1)$ (array B) or $w_m=1/(m+1)$ (array U).",
+    "preparer": "site-publication-91675ef0896bc6075933fed00ab9b5059c5a2e9f",
+    "reviewer": "site-review-BRqlor_itmh-Q2RmwTUGMxheDqmRFQ3NTEuvtaVUaxE",
+    "source_sha256": "892f6cc0b2b94e38a1cfd076da742b655ee263ae4886f4da4d0c058fa7ff6018",
+    "target_digest": "7ed46df1a6be011b4a6bbcca5ae9f14ccd6c4d3a2e6371b5d4b5da62a069cd32"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 19277..19393 sha256 ce63ce757f2e693fd0fbdc8842743bb37b8cfde97076f6ff5a157b041f3b555e; quote_2: bytes 19542..19876 sha256 7e661a7830aae0fdae4268482711a54a629d71ab2bb152956e311b98d7e12e80; quote_3: bytes 1651..1758 sha256 ffcdfe0f3cf402310a80493410d45d6e1a632385ec62d865355e60900ee07ff5",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23957583\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23957584\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 22046, \"sha256\": \"60c7720a75ab65f75bf8a823a7df84e59e8d78e57680ddeca38ebfbeea1e9d7d\", \"url\": \"/api/v1/collected-papers/oeis-a189733-curtz-denominator-conjecture/files/source?version=2\"}, \"work\": \"oeis-a189733-curtz-denominator-conjecture\"}",
+    "revision": "91675ef0896bc6075933fed00ab9b5059c5a2e9f",
+    "sha256": "892f6cc0b2b94e38a1cfd076da742b655ee263ae4886f4da4d0c058fa7ff6018"
+  },
+  "source_digest": "892f6cc0b2b94e38a1cfd076da742b655ee263ae4886f4da4d0c058fa7ff6018",
+  "sources": {
+    "README.md": {
+      "sha256": "892f6cc0b2b94e38a1cfd076da742b655ee263ae4886f4da4d0c058fa7ff6018"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source (proof of cor:antidiagonallcm): zero-diagonal array with arbitrary rational\n-- first-superdiagonal seeds w_m = V(m,m+1), and V(m,n) = V(m,n-1) + V(m+1,n-1)\n-- for n ≥ m+2. Encoded as TV(m,d) = V(m,m+d).\ndef seededT (w : ℕ → ℚ) : ℕ → ℕ → ℚ\n  | _, 0 => 0\n  | m, 1 => w m\n  | m, d + 2 => seededT w m (d + 1) + seededT w (m + 1) d\n\n-- Abstract: \"An integer triangular transformation determines antidiagonal denominator\n-- lcms for arbitrary rational seeds\": for s ≥ 1 and h = ⌊(s+1)/2⌋, an integer clears\n-- all denominators on the strict upper antidiagonal m + n = s exactly when it clears\n-- w_0, ..., w_{h-1}.\ndef wishpool_target_prop : Prop :=\n  ∀ (w : ℕ → ℚ) (s : ℕ), 1 ≤ s → ∀ N : ℤ,\n    (∀ m ∈ (Finset.range (s + 1)).filter (fun m => m < s - m),\n        ∃ z : ℤ, (N : ℚ) * seededT w m ((s - m) - m) = (z : ℚ)) ↔\n    (∀ m ∈ Finset.range ((s + 1) / 2), ∃ z : ℤ, (N : ℚ) * w m = (z : ℚ))\n",
+    "state": "preparing",
+    "target_digest": "7ed46df1a6be011b4a6bbcca5ae9f14ccd6c4d3a2e6371b5d4b5da62a069cd32"
+  },
+  "target_id": "proposition"
+}
