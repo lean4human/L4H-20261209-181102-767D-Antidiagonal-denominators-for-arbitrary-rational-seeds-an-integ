@@ -24,6 +24,30 @@
           "value": "A189733 的数组与其无符号版本只在种子上不同。关于任意有理种子的陈述可以同时解释两者的反对角线分母。\n\n由 Pascal 恒等式,$V(m,m+d)=\\sum_j\\binom{d-1-j}{j}w_{m+j}$。因此这 $h$ 个反对角线项是 $w_0,\\dots,w_{h-1}$ 的一个对角线元素均为 1 的上三角整系数线性变换。其逆矩阵也是整系数,所以两边中任一方能消去分母当且仅当另一方也能。"
         }
       },
+      "review": {
+        "boundary_cases": "$s=1$: antidiagonal is $\\{V(0,1)=w_0\\}$, $h=1$. $s=0$ excluded (empty on both sides anyway).",
+        "correspondence": {
+          "conclusion": "An integer clears all denominators on the strict upper antidiagonal $m+n=s$ exactly when it clears $w_0,\\dots,w_{h-1}$; equivalently the lcm of the antidiagonal denominators equals the lcm of $\\operatorname{den}(w_0),\\dots,\\operatorname{den}(w_{h-1})$.",
+          "correspondence": "`seededT w` is the zero-diagonal array with arbitrary rational first-superdiagonal seeds w_m and the same recurrence, as in the proof of cor:antidiagonallcm. For s≥1 and every integer N, the statement says N clears every strict-antidiagonal entry iff N clears w_0..w_{h-1}, where h=(s+1)/2 is ⌊(s+1)/2⌋. That is the source's 'an integer clears the denominators of the antidiagonal exactly when it clears all w_m'. The key_lemma role fits: this is the general result announced in the abstract, it underlies c11, and it is true by the unitriangular integer transformation.",
+          "definitions": "For a seed sequence $w:\\mathbb N\\to\\mathbb Q$, the zero-diagonal array $V$ with $V(m,m)=0$, $V(m,m+1)=w_m$, $V(m,n)=V(m,n-1)+V(m+1,n-1)$ for $n\\ge m+2$; encoded via $T_w(m,d)=V(m,m+d)$. 'An integer $N$ clears $x$' means $Nx\\in\\mathbb Z$.",
+          "hypotheses": "$s\\ge1$.",
+          "reviewer": "site-review-BRqlor_itmh-Q2RmwTUGMxheDqmRFQ3NTEuvtaVUaxE",
+          "scope": "Original curated target direct-216bd4ef93b53f2678ec7bb5 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $w:\\mathbb N\\to\\mathbb Q$ be arbitrary and let $V$ be the zero-diagonal array with $V(m,m)=0$, $V(m,m+1)=w_m$ and $V(m,n)=V(m,n-1)+V(m+1,n-1)$ for $n\\ge m+2$. For every $s\\ge1$, put $h=\\lfloor(s+1)/2\\rfloor$. Then for every integer $N$, $N\\,V(m,s-m)\\in\\mathbb Z$ for all $0\\le m<s-m$ if and only if $N\\,w_m\\in\\mathbb Z$ for all $0\\le m<h$. Equivalently, the lcm of the antidiagonal denominators equals the lcm of $\\operatorname{den}(w_0),\\dots,\\operatorname{den}(w_{h-1})$."
+        },
+        "dependencies": "Entry formula $V(m,m+d)=\\sum_{j}\\binom{d-1-j}{j}w_{m+j}$ (Pascal's identity); inverse of a unitriangular integer matrix is integral.",
+        "domains": "$w:\\mathbb N\\to\\mathbb Q$ arbitrary; $s\\in\\mathbb N$, $s\\ge1$; $N\\in\\mathbb Z$.",
+        "evidence": {
+          "audit_sha256": "fa3d32d0e21da43fecff9038931b579e8af0120cc1636f21fe43f63b779f0a5a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c6d2119bbb54f376b21aa159ae1d9ab80bfc7051292e8422bc4603e25209df84"
+        },
+        "nonvacuity": "Any seed works; e.g. $w_m=(-1)^m/(m+1)$ (array B) or $w_m=1/(m+1)$ (array U).",
+        "preparer": "site-publication-91675ef0896bc6075933fed00ab9b5059c5a2e9f",
+        "reviewer": "site-review-BRqlor_itmh-Q2RmwTUGMxheDqmRFQ3NTEuvtaVUaxE",
+        "source_sha256": "892f6cc0b2b94e38a1cfd076da742b655ee263ae4886f4da4d0c058fa7ff6018",
+        "target_digest": "7ed46df1a6be011b4a6bbcca5ae9f14ccd6c4d3a2e6371b5d4b5da62a069cd32"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "91675ef0896bc6075933fed00ab9b5059c5a2e9f",
         "sha256": "892f6cc0b2b94e38a1cfd076da742b655ee263ae4886f4da4d0c058fa7ff6018"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7ed46df1a6be011b4a6bbcca5ae9f14ccd6c4d3a2e6371b5d4b5da62a069cd32"
     }
   }
